@@ -1,0 +1,17 @@
+# Copy beside dayi2.schema.yaml in Squirrel's Rime user directory.
+patch:
+  # The bundled Squirrel installation does not include Weasel's Phonetic_tw.
+  schema/dependencies: []
+  engine/segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  engine/translators:
+    - echo_translator
+    - punct_translator
+    - script_translator
+  recognizer/patterns/reverse_lookup: null
+  translator/user_dict: dayi2
+  translator/spelling_hints: 0

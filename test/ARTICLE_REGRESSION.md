@@ -52,3 +52,32 @@ frequency blend was recalibrated toward the Taiwan Sinica corpus, then the
 loader was corrected to distribute each multi-character corpus word's
 frequency across its Han characters. The latter change raised the character
 KPI by another 9.484 percentage points without changing the phrase KPI.
+
+## Shared ranking update
+
+The merged table was compared with the Windows configuration at `2330c32`
+using the same key sequences and Squirrel's librime 1.17.0. The two tested
+platform configurations returned identical results for these inputs. Both
+ran with clean copies of the dictionaries and learning disabled for the
+automatic commit checks.
+
+| Sample | Windows baseline | Shared table |
+| --- | ---: | ---: |
+| Pinned article, automatic commits | 18,227/21,226 (85.87%) | 18,326/21,226 (86.34%) |
+| Pinned article, character commits | 8,809/11,450 (76.93%) | 8,809/11,450 (76.93%) |
+| Main phrase holdout, first candidate | 33,158/37,247 (89.02%) | 35,828/37,247 (96.19%) |
+| Main phrase holdout, first page | 33,738/37,247 (90.58%) | 36,516/37,247 (98.04%) |
+| Extra phrase holdout, first candidate | 623/648 (96.14%) | 634/648 (97.84%) |
+
+Adding the original frequency supplement directly reduced pinned article
+accuracy to 82.39%. The shared builder keeps curated weights for phrases whose
+complete key sequence is also a single-character code. For example, `ao`
+still selects 個 and `v5` still selects 我. `//ee` selects 第二 first and
+retains 第三 on the first page.
+
+A separate smoke check typed 18 short sentences without spaces inside each
+sentence, then submitted the first choice. Both the Windows baseline and
+shared table got 16 of 18 correct, compared with 11 of 18 in an isolated copy
+of the prior Mac configuration. This small set measures complete sentences
+under Squirrel's engine. Personal learning and the Windows Weasel front end
+were outside the test.

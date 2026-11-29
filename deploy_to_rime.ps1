@@ -10,10 +10,17 @@ if (-not (Test-Path $RimeDir)) {
     exit 1
 }
 
+# 檢查主詞表，避免複製了引用詞表的新設定後才發現缺檔。
+if (-not (Test-Path (Join-Path $Here "dayi2_phrases.dict.yaml") -PathType Leaf)) {
+    Write-Host "找不到合併詞表，請先執行 python build_dayi2_phrases.py。" -ForegroundColor Red
+    exit 1
+}
+
 $files = @(
     "default.custom.yaml",
     "dayi2.schema.yaml",
     "dayi2.dict.yaml",
+    "dayi2_phrases.dict.yaml",
     "dayi2.yaml",
     "common_words.dict.yaml",
     "common_words_import.dict.yaml"
@@ -29,12 +36,7 @@ foreach ($f in $files) {
     }
 }
 
-$buildDayi2 = Join-Path $RimeDir "build\dayi2.table.bin"
 Write-Host ""
 Write-Host "複製完成。接下來請：" -ForegroundColor Cyan
 Write-Host "  1. 到 開始選單 → 小狼毫輸入法 → 重新部署" -ForegroundColor White
-Write-Host "  2. 常見詞已併入 dayi2（import_tables），部署會編譯 dayi2 與 common_words_import" -ForegroundColor Gray
-if (-not (Test-Path (Join-Path $RimeDir "common_words_import.dict.yaml"))) {
-    Write-Host ""
-    Write-Host "警告：common_words_import.dict.yaml 未複製，常見詞不會生效。請先執行: python build_common_words_table.py" -ForegroundColor Red
-}
+Write-Host "  2. 重新部署會把 dayi2_phrases 詞表併入 dayi2" -ForegroundColor Gray

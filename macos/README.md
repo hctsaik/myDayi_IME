@@ -1,21 +1,26 @@
-# macOS phrase dictionary
+# Dayi2 on macOS
 
-This optional Rime table adds Taiwan Traditional Chinese phrase rankings to the existing Dayi2 schema. It does not change the Windows root dictionaries.
+Dayi2 shares the Windows character and phrase dictionaries. The Squirrel patch
+uses the existing `dayi2` user dictionary and adjusts the reverse lookup
+configuration for macOS.
 
-## Install
+1. Back up the existing `dayi2.schema.yaml`, `dayi2.dict.yaml`, and any
+   `dayi2.custom.yaml` in `~/Library/Rime/`.
+2. Copy `dayi2.schema.yaml`, `dayi2.dict.yaml`, and `dayi2_phrases.dict.yaml`
+   from the repository root into `~/Library/Rime/`.
+3. Copy `macos/dayi2.custom.yaml` into `~/Library/Rime/`, or merge its patch
+   entries into your existing customization.
+4. Redeploy Squirrel and select Dayi2. If Dayi2 is missing from your schema
+   list, add `schema: dayi2` to the list in your own `default.custom.yaml`.
 
-1. Copy [`wiki_phrase_weights.dict.yaml`](wiki_phrase_weights.dict.yaml) into `~/Library/Rime/` as `wiki_phrase_weights.dict.yaml`.
-2. In `~/Library/Rime/dayi2.dict.yaml`, add `- wiki_phrase_weights` under `import_tables`, keeping existing imports.
-3. Redeploy Squirrel.
+Your Rime user directory also holds `dayi2.userdb`, which Squirrel uses to
+remember choices. If you have a separate, manually curated
+`personal_code_phrases.dict.yaml`, you can add `- personal_code_phrases` under
+`import_tables` in your installed `dayi2.dict.yaml` before redeploying. Verify
+any intentionally overridden short codes after enabling it.
 
-This is a supplementary table; do not replace your existing `dayi2.dict.yaml` with it.
-
-## Evaluation
-
-The table was evaluated with Squirrel's bundled librime 1.17.0 and the repository's public Dayi2 schema/dictionaries, in a fresh isolated user-data directory with no userdb. The measure is exact first-candidate match for a segmented 2–4 Han-character word.
-
-- Main holdout: 35,903/37,247 (**96.39%**), compared with 33,158/37,247 (89.02%) before the phrase table.
-- Extra holdout: 638/648 (**98.46%**), compared with 623/648 (96.14%) before the phrase table.
-- Both sets had 100% supported-code coverage. See [`phrase_level_evaluation.json`](phrase_level_evaluation.json) for counts and reproducibility notes.
-
-Sources and attribution: [`SOURCES.md`](SOURCES.md).
+The source frequencies and their attributions are described in
+[SOURCES.md](SOURCES.md). The earlier
+[word-level evaluation](phrase_level_evaluation.json) applies to the original
+standalone frequency supplement. The
+[ranking comparison](../test/ARTICLE_REGRESSION.md) measures the shared table.

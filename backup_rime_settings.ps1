@@ -21,6 +21,7 @@ $copyItems = @(
     "default.custom.yaml",
     "dayi2.schema.yaml",
     "dayi2.dict.yaml",
+    "dayi2_phrases.dict.yaml",
     "dayi2.yaml",
     "common_words.dict.yaml",
     "build_common_words_table.py",
